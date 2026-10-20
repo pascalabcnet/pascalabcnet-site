@@ -1,0 +1,71 @@
+---
+import { previousVersions } from '../data/previous-versions';
+import type { Locale } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { locale?: Locale }
+const { locale = 'ru' } = Astro.props;
+const en = locale === 'en';
+const downloadsHref = en ? '/en/downloads/' : '/ssyilki-dlya-skachivaniya/';
+---
+<article class="page-shell previous-versions-page">
+  <p class="archive-back"><a href={downloadsHref}>{en ? '← Current version' : '← Актуальная версия'}</a></p>
+  <h1>{en ? 'Previous Versions' : 'Предыдущие версии'}</h1>
+  <p class="archive-intro">{en
+    ? 'Archived PascalABC.NET distributions, from newest to oldest. For a new installation, use the current version.'
+    : 'Архивные поставки PascalABC.NET — от новых к старым. Для новой установки используйте актуальную версию.'}</p>
+  <div class="version-archive">
+    {previousVersions.map(release => <section class="version-card" aria-labelledby={`version-${release.version.replaceAll('.', '-')}`}>
+      <header class="version-header">
+        <div class="version-title">
+          <h2 id={`version-${release.version.replaceAll('.', '-')}`}>PascalABC.NET {release.version}</h2>
+          <span class="version-status">{en ? 'Archived' : 'Архивная версия'}</span>
+        </div>
+        <a class="version-notes" href={release.releaseNotes[locale]}>{en ? `What's new in ${release.version} →` : `Что нового в ${release.version} →`}</a>
+      </header>
+      <ul class="version-downloads">
+        {release.downloads.map(download => <li>
+          <a class="version-download" href={`${release.directory}${download.filename}`}>
+            <span class="version-file-icon"><Icon name="download" /></span>
+            <span class="version-file-text">
+              <strong>{download.label[locale]}</strong>
+              <span>{download.description[locale]}</span>
+            </span>
+            <span class="version-file-format">{download.filename.split('.').pop()?.toUpperCase()}</span>
+          </a>
+        </li>)}
+      </ul>
+    </section>)}
+  </div>
+</article>
+
+<style>
+  .previous-versions-page { max-width: 1000px; }
+  .archive-back { margin: 0 0 10px; font-size: 13px; }
+  .archive-back a { text-decoration: none; }
+  .archive-intro { margin: 0 0 22px; max-width: 85ch; color: #596570; font-size: 14px; }
+  .version-archive { display: grid; gap: 18px; }
+  .version-card { min-width: 0; overflow: hidden; border: 1px solid #d9e0e5; border-radius: 7px; background: #fff; }
+  .version-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 17px 20px; background: #f2f6f9; border-bottom: 1px solid #dfe5e9; }
+  .version-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .version-title h2 { margin: 0; font-size: 20px; }
+  .version-status { padding: 3px 8px; border-radius: 99px; background: #e6ecf0; color: #596570; font-size: 11px; }
+  .version-notes { font-size: 13px; text-decoration: none; }
+  .version-notes:hover { text-decoration: underline; }
+  .version-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 16px; list-style: none; }
+  .version-downloads li { min-width: 0; }
+  .version-download { display: flex; align-items: center; gap: 12px; height: 100%; padding: 13px; border: 1px solid #dfe4e8; border-radius: 5px; color: #343e47; text-decoration: none; }
+  .version-download:hover { border-color: #a9becf; background: #f5f8fa; }
+  .version-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .version-file-icon { display: flex; flex: 0 0 20px; color: var(--accent); }
+  .version-file-icon :global(svg) { width: 20px; height: 20px; stroke-width: 1.8; }
+  .version-file-text { display: grid; gap: 3px; min-width: 0; }
+  .version-file-text strong { font-size: 14px; font-weight: 600; }
+  .version-file-text > span { color: #64717b; font-size: 12px; }
+  .version-file-format { margin-left: auto; color: #64717b; font-size: 11px; }
+  @media (max-width: 650px) {
+    .version-downloads { grid-template-columns: 1fr; padding: 12px; }
+    .version-header { align-items: flex-start; flex-direction: column; padding: 15px; }
+    .version-title h2 { font-size: 18px; }
+  }
+</style>

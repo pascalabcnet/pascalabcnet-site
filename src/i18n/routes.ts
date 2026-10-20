@@ -9,11 +9,13 @@ const pairs: Record<string, string> = {
   '/articles/category/algorithms/': '/en/articles/category/algorithms/',
   '/about/': '/en/about/',
   '/roadmap/': '/en/roadmap/',
+  '/previous-versions/': '/en/previous-versions/',
   '/downloads/': '/en/downloads/',
   '/developers/': '/en/developers/',
   '/license/': '/en/license/',
   '/vscode/': '/en/vscode/',
   '/whats-new/': '/en/whats-new/',
+  '/whats-new/pascalabcnet-4.1/': '/en/whats-new/pascalabcnet-4.1/',
   '/whats-new/pascalabcnet-4.0/': '/en/whats-new/pascalabcnet-4.0/'
 };
 const switchAliases: Record<string, string> = {

@@ -8,6 +8,8 @@ slug: vscode
 
 ## Скачать расширение
 
+**Версия расширения: 0.5.1. Версия PascalABC.NET в составе: 4.0.** Расширение обновляется отдельно от основной поставки PascalABC.NET 4.1.
+
 Расширение можно скачать на [общей странице загрузок PascalABC.NET](/ssyilki-dlya-skachivaniya) или непосредственно в формате VSIX:
 
 [Скачать расширение PascalABC.NET 0.5.1 для VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.5.1.vsix)

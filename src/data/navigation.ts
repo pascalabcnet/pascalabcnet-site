@@ -12,6 +12,7 @@ export const navigation: NavigationGroup[] = [
   { label: 'Главная', href: '/' },
   { label: 'Скачать', children: [
     { label: 'Скачать PascalABC.NET', href: '/ssyilki-dlya-skachivaniya' },
+    { label: 'Предыдущие версии', href: '/previous-versions/' },
     { label: 'Установка в Linux', href: '/install-linux' },
     { label: 'Установка на macOS', href: '/install-macos' }
   ]},
@@ -32,8 +33,9 @@ export const navigation: NavigationGroup[] = [
     external('MAX-канал', 'maxChannel'), external('MAX-группа', 'maxGroup')
   ]},
   { label: 'О проекте', children: [
+    { label: 'О PascalABC.NET', href: '/about' },
     { label: 'Планы развития', href: '/roadmap/' },
-    { label: 'О PascalABC.NET', href: '/about' }, { label: 'Разработчики', href: '/developers' }, { label: 'Что нового', href: '/whats-new' },
+    { label: 'Разработчики', href: '/developers' }, { label: 'Что нового', href: '/whats-new' },
     { label: 'Конференции', href: '/conferences' }, { label: 'Доклады и публикации', href: '/publications' },
     external('GitHub', 'github'), { label: 'Лицензионное соглашение', href: '/license' }
   ]}

@@ -17,14 +17,14 @@ const en=locale==='en';
   <div class="sidebar-footer">
     <section class="product-status" aria-labelledby="product-status-title">
       <span class="product-status-label">{en?'Current version':'Актуальная версия'}</span>
-      <strong id="product-status-title" class="product-status-version">PascalABC.NET 4.0</strong>
-      <p class="product-status-lead">{en?'A new generation of PascalABC.NET':'Новое поколение PascalABC.NET'}</p>
+      <strong id="product-status-title" class="product-status-version">PascalABC.NET 4.1</strong>
+      <p class="product-status-lead">{en?'.NET 10 in the Windows IDE':'.NET 10 в основной Windows IDE'}</p>
       <ul>
         <li><strong>Multitarget</strong>: .NET Framework 4.7.2 + .NET 10</li>
-        <li>VS Code + IntelliSense</li>
+        <li>{en?'NuGet packages without .NET SDK':'NuGet-пакеты без .NET SDK'}</li>
         <li><ExternalLink href={externalLinks.mlPascalABC} label="ML PascalABC.NET" /></li>
       </ul>
-      <a class="product-status-link" href={en?'/en/whats-new/pascalabcnet-4.0/':'/whats-new/pascalabcnet-4.0'}>{en?"What's new in 4.0 →":'Что нового в 4.0 →'}</a>
+      <a class="product-status-link" href={en?'/en/whats-new/pascalabcnet-4.1/':'/whats-new/pascalabcnet-4.1/'}>{en?"What's new in 4.1 →":'Что нового в 4.1 →'}</a>
     </section>
     <ExternalLink href={externalLinks.telegramChannel} label={en?'Telegram channel':'Telegram-канал'} class="sidebar-link"><Icon name="telegram" class="sidebar-icon" />{en?'Telegram channel':'Telegram-канал'}</ExternalLink>
     {!en&&<ExternalLink href={externalLinks.maxChannel} label="MAX-канал" class="sidebar-link"><Icon name="max" class="sidebar-icon" />MAX-канал</ExternalLink>}

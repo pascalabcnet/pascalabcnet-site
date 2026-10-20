@@ -11,3 +11,7 @@ tmp/
 
 .DS_Store
 Thumbs.db
+
+# Local icon experiments: never include in version control.
+/Z_IconsProba/
+/Z_Icons_Proba/

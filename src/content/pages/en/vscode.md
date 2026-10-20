@@ -9,6 +9,8 @@ The official extension provides full-featured PascalABC.NET support in **Visual 
 
 ## Download the Extension
 
+**Extension version: 0.5.1. Bundled PascalABC.NET version: 4.0.** The extension is updated separately from the main PascalABC.NET 4.1 distribution.
+
 You can download the extension from the [PascalABC.NET downloads page](/en/downloads) or directly as a VSIX file:
 
 [Download PascalABC.NET Extension 0.5.1 for VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.5.1.vsix)
