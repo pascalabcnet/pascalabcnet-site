@@ -7,14 +7,18 @@ description: Изменения и новые возможности PascalABC.N
 
 <div class="release-index">
   <article>
-    <p class="release-line">[20.10.26] <strong>PascalABC.NET 4.1</strong></p>
-    <p class="release-link"><a href="/whats-new/pascalabcnet-4.1/">.NET 10 в основной IDE, NuGet-пакеты и другие изменения.</a></p>
+    <p class="release-line">[08.12.26] <strong>PascalABC.NET 4.2</strong></p>
+    <p class="release-link"><a href="/whats-new/pascalabcnet-4.2/">Чтение таблиц ODS, реэкспорт имён и улучшенная работа с зависимостями .NET 10.</a></p>
   </article>
 </div>
 
 **Предыдущие версии:**
 
 <div class="release-index">
+  <article>
+    <p class="release-line">[20.10.26] <strong>PascalABC.NET 4.1</strong></p>
+    <p class="release-link"><a href="/whats-new/pascalabcnet-4.1/">.NET 10 в основной IDE, NuGet-пакеты и другие изменения.</a></p>
+  </article>
   <article>
     <p class="release-line">[20.08.26] <strong>PascalABC.NET 4.0</strong></p>
     <p class="release-link"><a href="/whats-new/pascalabcnet-4.0">Изменения описаны здесь.</a></p>

@@ -46,11 +46,13 @@ Choose your PascalABC.NET distribution: **StandardPack for Windows** targets .NE
     <li>a compiler for .NET 10.</li>
   </ul>
   <p>Switch between target platforms for compiling and running programs in the <strong>Program</strong> menu.</p>
+  <p>On Windows, the .NET 10 target supports GraphWPF, GraphABC, and the Robot and Drawman teaching modules.</p>
   <div class="download-actions">
     <a class="download-button download-button-primary" href="https://pascalabc.net/downloads/PascalABCNETSetupNet10.exe">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="2" x2="12" y2="16"/></svg>
       Download Net10Pack 4.1
     </a>
+    <a href="/en/whats-new/pascalabcnet-4.1/">What's new in 4.1 →</a>
   </div>
 </section>
 
@@ -73,12 +75,12 @@ Choose your PascalABC.NET distribution: **StandardPack for Windows** targets .NE
   <article class="download-card" id="vscode">
     <p class="download-kicker">Visual Studio Code</p>
     <h3>PascalABC.NET Extension</h3>
-    <p>Extension version: <strong>0.5.1</strong><br/>Bundled PascalABC.NET version: <strong>4.0</strong></p>
+    <p>Extension version: <strong>0.6.0</strong><br/>Bundled PascalABC.NET version: <strong>4.1</strong></p>
     <p>The multitarget extension includes compilers for .NET Framework 4.7.2 and .NET 10, and provides IntelliSense, error reporting, compilation, and program execution.</p>
     <div class="download-card-links">
-      <a class="download-button" href="https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.5.1.vsix">
+      <a class="download-button" href="https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.0.vsix">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="2" x2="12" y2="16"/></svg>
-        Download Extension 0.5.1
+        Download Extension 0.6.0
       </a>
       <a href="/en/vscode">Description and installation →</a>
     </div>

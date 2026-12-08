@@ -8,6 +8,12 @@ translationStatus: translated
 **Latest version:**
 
 <div class="release-index">
+  <article><p class="release-line">[08.12.26] <strong>PascalABC.NET 4.2</strong></p><p class="release-link"><a href="/en/whats-new/pascalabcnet-4.2/">ODS spreadsheets, module re-exports, and improved .NET 10 dependency handling.</a></p></article>
+</div>
+
+**Previous versions:**
+
+<div class="release-index">
   <article><p class="release-line">[20.10.26] <strong>PascalABC.NET 4.1</strong></p><p class="release-link"><a href="/en/whats-new/pascalabcnet-4.1/">.NET 10 in the Windows IDE, NuGet packages, and more.</a></p></article>
   <article><p class="release-line"><strong>PascalABC.NET 4.0</strong></p><p class="release-link"><a href="/en/whats-new/pascalabcnet-4.0/">Read about the changes.</a></p></article>
   <article><p class="release-line">[06.02.26] <strong>Version 3.11.1.3746</strong></p><p class="release-link"><a href="https://pascalabcnet.github.io/mydoc_release_notes_3_11_1.html" target="_blank" rel="noopener noreferrer">Read about the changes.</a></p></article>

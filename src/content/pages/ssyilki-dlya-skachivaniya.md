@@ -45,11 +45,13 @@ slug: ssyilki-dlya-skachivaniya
     <li>компилятор на платформе .NET 10.</li>
   </ul>
   <p>Переключение между платформами для компиляции и запуска программ — в меню «Программа».</p>
+  <p>В режиме .NET 10 в Windows работают GraphWPF, GraphABC и школьные исполнители Робот и Чертёжник.</p>
   <div class="download-actions">
     <a class="download-button download-button-primary" href="https://pascalabc.net/downloads/PascalABCNETSetupNet10.exe">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="2" x2="12" y2="16"/></svg>
       Скачать Net10Pack 4.1
     </a>
+    <a href="/whats-new/pascalabcnet-4.1/">Что нового в 4.1 →</a>
   </div>
 </section>
 
@@ -72,12 +74,12 @@ slug: ssyilki-dlya-skachivaniya
   <article class="download-card" id="vscode">
     <p class="download-kicker">Visual Studio Code</p>
     <h3>Расширение PascalABC.NET для VS Code</h3>
-    <p>Версия расширения: <strong>0.5.1</strong><br/>Версия PascalABC.NET в составе: <strong>4.0</strong></p>
+    <p>Версия расширения: <strong>0.6.0</strong><br/>Версия PascalABC.NET в составе: <strong>4.1</strong></p>
     <p>Расширение PascalABC.NET для Visual Studio Code содержит компиляторы для .NET Framework 4.7.2 и .NET 10, предоставляет IntelliSense, отображение ошибок, компиляцию и запуск программ.</p>
     <div class="download-card-links">
-      <a class="download-button" href="https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.5.1.vsix">
+      <a class="download-button" href="https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.0.vsix">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="2" x2="12" y2="16"/></svg>
-        Скачать расширение для VS Code 0.5.1
+        Скачать расширение для VS Code 0.6.0
       </a>
       <a href="/vscode">Описание и установка →</a>
     </div>

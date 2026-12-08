@@ -40,6 +40,12 @@ The .NET 10 target supports:
 
 Modern .NET support is therefore not limited to command-line compilation: the main editing tools are available in the familiar PascalABC.NET IDE.
 
+## Graphics, Robot, and Drawman for .NET 10
+
+On Windows, the **.NET 10** target now supports the **GraphWPF** and **GraphABC** graphics modules, as well as the **Robot** and **Drawman** teaching modules.
+
+To compile and run graphics programs or exercises using these teaching modules for .NET 10, select the target in the **Program** menu.
+
 ## NuGet packages: the package directive
 
 Reference a NuGet library directly in your program using `{$package ...}` with the package name and an **exact version**.
@@ -148,7 +154,6 @@ After a library is rebuilt, the long-running compiler can pick up the updated DL
 
 - **StandardPack** remains the **.NET Framework 4.7.2** distribution.
 - **Net10Pack** supports compilation and execution for .NET 10 in the main Windows IDE.
-- GraphABC and WPF modules should not be treated as ported to .NET 10: that adaptation is not among the features described for version 4.1.
 - The **VS Code extension 0.5.1** still bundles **PascalABC.NET 4.0** and is updated separately.
 
 [Download options →](/en/downloads/)
