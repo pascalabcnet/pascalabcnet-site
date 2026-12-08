@@ -6,4 +6,130 @@ interface Props { locale?: Locale; pathname: string }
 const { locale = 'ru', pathname } = Astro.props;
 const text = ui[locale];
 ---
-<header class="site-header"><div class="brand-block"><a class="logo-wrapper" href={locale === 'en' ? '/en/' : '/'} aria-label={text.homeLabel}><span class="logo">Pascal<span class="logo-a">A</span><span class="logo-b">B</span><span class="logo-c">C</span>.NET</span></a><span class="logo-subtitle">{locale === 'ru' ? <>Современное программирование<br class="mobile-subtitle-break" /> на языке Паскаль</> : text.subtitle}</span></div><Navigation locale={locale} /><LanguageSwitch locale={locale} pathname={pathname} /></header>
+<header class="site-header">
+  <div class="brand-block">
+    <a class="logo-wrapper" href={locale === 'en' ? '/en/' : '/'} aria-label={text.homeLabel}>
+      <img class="brand-icon" src="/android-chrome-192x192.png" width="192" height="192" alt="" />
+      <span class="brand-copy">
+        <span class="logo">Pascal<span class="logo-a">A</span><span class="logo-b">B</span><span class="logo-c">C</span>.NET</span>
+        <span class="logo-subtitle">{locale === 'ru' ? <>Современное программирование на языке Паскаль</> : text.subtitle}</span>
+      </span>
+    </a>
+  </div>
+  <Navigation locale={locale} />
+  <LanguageSwitch locale={locale} pathname={pathname} />
+</header>
+
+<style>
+  .brand-block {
+    flex: 0 1 auto;
+  }
+
+  .logo-wrapper {
+    --brand-icon-size: 78px;
+    --brand-icon-gap: 3px;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--brand-icon-gap);
+  }
+
+  .brand-icon {
+    flex: none;
+    width: var(--brand-icon-size);
+    height: var(--brand-icon-size);
+    /* Align the visible tiles with the left edge despite the PNG's padding. */
+    margin-inline-start: calc(var(--brand-icon-size) * -0.14);
+    margin-block: calc(var(--brand-icon-size) * -0.14);
+  }
+
+  @media (width > 650px) {
+    .brand-icon {
+      /* Align with the visible text, not the full line boxes. */
+      transform: translateY(5.5px);
+    }
+  }
+
+  @media (650px < width <= 900px) and (max-height: 500px) and (orientation: landscape) {
+    .brand-icon {
+      transform: translateY(1px);
+    }
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .logo {
+    white-space: nowrap;
+  }
+
+  .logo-subtitle {
+    /* Let the rounded first letter sit slightly left of the P stem. */
+    margin-inline-start: 1.5px;
+  }
+
+  @media (max-width: 650px) {
+    .logo-wrapper {
+      --brand-icon-size: clamp(48px, 14vw, 61px);
+    }
+
+    .brand-icon {
+      transform: translateY(5px);
+    }
+
+    .logo {
+      font-size: clamp(22px, 7vw, 33px);
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 475px) {
+    .site-header {
+      column-gap: 4px;
+    }
+
+    .logo-wrapper {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: 0;
+      --brand-icon-size: 40px;
+    }
+
+    .brand-copy {
+      display: contents;
+    }
+
+    .brand-icon {
+      transform: none;
+    }
+
+    .logo {
+      font-size: min(clamp(24px, 7.6vw, 36px), calc((100vw - 124px) / 7.5));
+      transform: translateY(2px);
+    }
+
+    .logo-subtitle {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+    }
+
+    .site-header > :global(.language-switch),
+    .site-header > :global(.menu-toggle) {
+      align-self: start;
+      z-index: 1;
+      transform: translateY(-2px);
+    }
+
+    .site-header > :global(.language-switch) {
+      margin-top: 9px;
+      gap: 3px;
+      font-size: 11px;
+    }
+  }
+</style>

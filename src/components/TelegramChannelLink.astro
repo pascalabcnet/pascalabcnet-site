@@ -1,0 +1,22 @@
+---
+import { externalLinks } from '../data/external-links';
+interface Props { locale?: 'ru' | 'en' }
+const { locale = 'ru' } = Astro.props;
+---
+<div class="telegram-invite">
+  <a href={externalLinks.telegramChannel} target="_blank" rel="noopener noreferrer">
+    <img src="/images/telegram-channel.png" width="64" height="64" alt="" />
+    <span>{locale === 'ru' ? 'Telegram-канал PascalABC.NET' : 'PascalABC.NET Telegram channel'} →</span>
+  </a>
+</div>
+<style>
+  .telegram-invite { display: flex; margin: -10px 0 10px; }
+  a { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; min-height: 36px; color: #0088cc; font-size: 14px; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { width: 32px; height: 32px; flex: none; }
+  @media (max-width: 650px) {
+    .telegram-invite { margin: -4px 0 8px; }
+    a { font-size: 14px; gap: 8px; }
+    img { width: 28px; height: 28px; }
+  }
+</style>
