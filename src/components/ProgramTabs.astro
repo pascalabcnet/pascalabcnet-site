@@ -1,13 +1,104 @@
 ---
 import { highlightPascalABC } from '../syntaxes/pascalabc-highlighting.mjs';
-import start from '../examples/start.pas?raw'; import loops from '../examples/loops.pas?raw'; import lists from '../examples/lists.pas?raw'; import linq from '../examples/linq.pas?raw'; import slices from '../examples/slices.pas?raw'; import regex from '../examples/regex.pas?raw';
-const examples=[{label:'Основы',code:start},{label:'Циклы',code:loops},{label:'Списки',code:lists},{label:'LINQ',code:linq},{label:'Срезы',code:slices},{label:'Regex',code:regex}];
+import start from '../examples/start.pas?raw'; import loops from '../examples/loops.pas?raw'; import lists from '../examples/lists.pas?raw'; import linq from '../examples/linq.pas?raw'; import slices from '../examples/slices.pas?raw'; import graphics from '../examples/graphics.pas?raw';
+const examples: { label: string; code: string; resultImage?: string }[] = [{label:'Основы',code:start},{label:'Циклы',code:loops},{label:'Списки',code:lists},{label:'LINQ',code:linq},{label:'Срезы',code:slices},{label:'Графика',code:graphics,resultImage:'/images/examples/mandelbrot.png'}];
 interface Props { locale?: 'ru'|'en' }
 const { locale='ru' }=Astro.props;
-const labels=locale==='en'?['Basics','Loops','Lists','LINQ','Slices','Regex']:examples.map(item=>item.label);
+const labels=locale==='en'?['Basics','Loops','Lists','LINQ','Slices','Graphics']:examples.map(item=>item.label);
 const highlighted=await Promise.all(examples.map(({code})=>highlightPascalABC(code)));
 ---
-<section class="tabs-section" aria-label={locale==='en'?'PascalABC.NET program examples':'Примеры программ PascalABC.NET'}><div class="tabs-nav" role="tablist" aria-label={locale==='en'?'Choose a program example':'Выберите пример программы'}>{examples.map((_,i)=><button id={`tab-${i}`} class:list={['tab-btn',i===0&&'active']} type="button" role="tab" aria-selected={i===0?'true':'false'} aria-controls={`panel-${i}`} tabindex={i===0?0:-1}>{labels[i]}</button>)}</div>{highlighted.map((html,i)=><div id={`panel-${i}`} class:list={['tab-content',i===0&&'active']} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i!==0}><Fragment set:html={html}/></div>)}</section>
+<section class="tabs-section" aria-label={locale==='en'?'PascalABC.NET program examples':'Примеры программ PascalABC.NET'}>
+  <div class="tabs-nav" role="tablist" aria-label={locale==='en'?'Choose a program example':'Выберите пример программы'}>
+    {examples.map((_,i)=><button id={`tab-${i}`} class:list={['tab-btn',i===0&&'active']} type="button" role="tab" aria-selected={i===0?'true':'false'} aria-controls={`panel-${i}`} tabindex={i===0?0:-1}>{labels[i]}</button>)}
+  </div>
+  {highlighted.map((html,i)=><div id={`panel-${i}`} class:list={['tab-content',i===0&&'active']} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i!==0}>
+    <Fragment set:html={html}/>
+    {examples[i].resultImage && <figure class="program-result">
+      <figcaption>{locale === 'en' ? 'Result: Mandelbrot set' : 'Результат: множество Мандельброта'}</figcaption>
+      <a class="program-image-open" href={examples[i].resultImage} aria-haspopup="dialog" aria-label={locale === 'en' ? 'Open the full-size Mandelbrot set image' : 'Открыть изображение множества Мандельброта в полном размере'}>
+        <img src={examples[i].resultImage} alt={locale === 'en' ? 'Mandelbrot set drawn by the GraphWPF example' : 'Множество Мандельброта, построенное программой с GraphWPF'} width="1521" height="1342" loading="lazy" />
+      </a>
+      <p>{locale === 'en' ? 'Runs on Windows with .NET Framework or .NET 10.' : 'Работает в Windows в режимах .NET Framework и .NET 10.'}</p>
+    </figure>}
+  </div>)}
+  <dialog class="program-image-dialog" aria-label={locale === 'en' ? 'Mandelbrot set: enlarged result' : 'Множество Мандельброта: увеличенный результат'}>
+    <button class="program-image-close" type="button" autofocus aria-label={locale === 'en' ? 'Close image' : 'Закрыть изображение'}>×</button>
+    <img src="/images/examples/mandelbrot.png" alt={locale === 'en' ? 'Mandelbrot set drawn by the GraphWPF example' : 'Множество Мандельброта, построенное программой с GraphWPF'} width="1521" height="1342" loading="lazy" />
+  </dialog>
+</section>
+
+<style>
+  .program-result { margin: 0; padding: 0 18px 16px; }
+  .program-result figcaption { margin-bottom: 7px; color: #596570; font-size: 12px; }
+  .program-result a { display: block; width: min(100%, 300px); }
+  .program-result img { display: block; width: 100%; height: auto; border: 1px solid #d8dfe5; border-radius: 4px; }
+  .program-result p { margin: 8px 0 0; color: #64717b; font-size: 12px; }
+  @media (max-width: 700px) {
+    .program-result a { width: 100%; cursor: default; }
+  }
+  .program-image-dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 48px 12px 12px; border: 0; border-radius: 8px; background: #fff; }
+  .program-image-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+  .program-image-dialog > img { display: block; width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100dvh - 96px); object-fit: contain; }
+  .program-image-close { position: absolute; top: 2px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 4px; background: transparent; color: #343e47; font-size: 32px; line-height: 1; cursor: pointer; }
+  .program-image-close:hover { background: #edf2f5; }
+</style>
 <script>
+const setupImageViewers = () => document.querySelectorAll<HTMLElement>('.tabs-section').forEach(section => {
+  const dialog = section.querySelector<HTMLDialogElement>('.program-image-dialog');
+  const opener = section.querySelector<HTMLAnchorElement>('.program-image-open');
+  if (!dialog || !opener || dialog.dataset.ready || typeof dialog.showModal !== 'function') return;
+  dialog.dataset.ready = 'true';
+  let previousOverflow = '';
+  let openedFromHere = false;
+  const close = () => { if (dialog.open) dialog.close(); };
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const imageHref = opener.getAttribute('href')!;
+  const imageLabel = opener.getAttribute('aria-label')!;
+  const updateImageLink = () => {
+    if (mobile.matches) {
+      opener.removeAttribute('href');
+      opener.removeAttribute('aria-haspopup');
+      opener.removeAttribute('aria-label');
+      close();
+    } else {
+      opener.setAttribute('href', imageHref);
+      opener.setAttribute('aria-haspopup', 'dialog');
+      opener.setAttribute('aria-label', imageLabel);
+    }
+  };
+  updateImageLink();
+  mobile.addEventListener('change', updateImageLink);
+  opener.addEventListener('click', event => {
+    if (mobile.matches) { event.preventDefault(); return; }
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (dialog.open) return;
+    previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    history.pushState({ ...history.state, programImageViewer: true }, '');
+    openedFromHere = true;
+  });
+  dialog.querySelector('button')?.addEventListener('click', close);
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    opener.focus({ preventScroll: true });
+    if (openedFromHere && history.state?.programImageViewer) history.back();
+    openedFromHere = false;
+  });
+  window.addEventListener('popstate', () => {
+    if (dialog.open && !history.state?.programImageViewer) {
+      openedFromHere = false;
+      close();
+    }
+  });
+});
+setupImageViewers();
+document.addEventListener('astro:page-load', setupImageViewers);
 const setupTabs=()=>document.querySelectorAll<HTMLElement>('.tabs-section').forEach(section=>{if(section.dataset.ready)return;section.dataset.ready='true';const tabs=[...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];const panels=[...section.querySelectorAll<HTMLElement>('[role="tabpanel"]')];const activate=(index:number)=>{tabs.forEach((tab,i)=>{const active=i===index;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panels[i].hidden=!active;panels[i].classList.toggle('active',active)});tabs[index].focus()};tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(index));tab.addEventListener('keydown',e=>{let next=index;if(e.key==='ArrowRight')next=(index+1)%tabs.length;else if(e.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();activate(next)})})});setupTabs();document.addEventListener('astro:page-load',setupTabs);
 </script>
