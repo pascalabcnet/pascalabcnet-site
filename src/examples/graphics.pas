@@ -1,4 +1,4 @@
-##
+﻿##
 uses GraphWPF;
 
 DrawPixels(0,0,
