@@ -8,11 +8,11 @@ slug: vscode
 
 ## Скачать расширение
 
-**Версия расширения: 0.6.0. Версия PascalABC.NET в составе: 4.1.** Расширение обновляется отдельно от основной поставки PascalABC.NET.
+**Версия расширения: 0.6.1. Версия PascalABC.NET в составе: 4.2.** Расширение обновляется отдельно от основной поставки PascalABC.NET.
 
 Расширение можно скачать на [общей странице загрузок PascalABC.NET](/ssyilki-dlya-skachivaniya) или непосредственно в формате VSIX:
 
-[Скачать расширение PascalABC.NET 0.6.0 для VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.0.vsix)
+[Скачать расширение PascalABC.NET 0.6.1 для VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.1.vsix)
 
 ## Что нового в 0.6.0
 
@@ -43,7 +43,7 @@ slug: vscode
 
 Для работы расширения необходимо установить [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-1. Скачайте файл `multitarget-pascalabc-net-0.6.0.vsix`.
+1. Скачайте файл `multitarget-pascalabc-net-0.6.1.vsix`.
 2. В Visual Studio Code откройте **View → Extensions**.
 3. Нажмите кнопку **…** в строке **EXTENSIONS**.
 4. Выберите пункт **Install from VSIX…**.

@@ -9,11 +9,11 @@ The official extension provides full-featured PascalABC.NET support in **Visual 
 
 ## Download the Extension
 
-**Extension version: 0.6.0. Bundled PascalABC.NET version: 4.1.** The extension is updated separately from the main PascalABC.NET distribution.
+**Extension version: 0.6.1. Bundled PascalABC.NET version: 4.2.** The extension is updated separately from the main PascalABC.NET distribution.
 
 You can download the extension from the [PascalABC.NET downloads page](/en/downloads) or directly as a VSIX file:
 
-[Download PascalABC.NET Extension 0.6.0 for VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.0.vsix)
+[Download PascalABC.NET Extension 0.6.1 for VS Code →](https://pascalabc.net/downloads/VSCode/multitarget-pascalabc-net-0.6.1.vsix)
 
 ## What's New in 0.6.0
 
@@ -44,7 +44,7 @@ Selecting a version inserts or updates a `{$package ...}` directive. Packages ar
 
 The extension requires [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-1. Download the `multitarget-pascalabc-net-0.6.0.vsix` file.
+1. Download the `multitarget-pascalabc-net-0.6.1.vsix` file.
 2. In Visual Studio Code, open **View → Extensions**.
 3. Click the **…** button in the **EXTENSIONS** header.
 4. Select **Install from VSIX…**.
