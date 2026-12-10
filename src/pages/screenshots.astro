@@ -1,0 +1,269 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ideOverview from '../assets/screenshots/ide-overview.png';
+import intellisense from '../assets/screenshots/intellisense-member-list.png';
+import intellisenseHover from '../assets/screenshots/intellisense-hover.png';
+import compilerErrors from '../assets/screenshots/compiler-errors.png';
+import debuggerVariables from '../assets/screenshots/debugger-variables.png';
+import debuggerWatch from '../assets/screenshots/debugger-watch.png';
+import fontCode from '../assets/screenshots/wpf-font-code.png';
+import fontWindow from '../assets/screenshots/wpf-font-window.png';
+import rayTracerCode from '../assets/screenshots/graphwpf-raytracer-code.png';
+import rayTracerRender from '../assets/screenshots/graphwpf-raytracer-render.png';
+import coordsCode from '../assets/screenshots/coords-triangle-code.png';
+import coordsWindow from '../assets/screenshots/coords-triangle-window.png';
+import turtleCode from '../assets/screenshots/turtle-gosper-code.png';
+import turtleWindow from '../assets/screenshots/turtle-gosper-window.png';
+
+type Shot = {
+  image: ImageMetadata;
+  title: string;
+  description: string;
+  alt: string;
+  overlay?: { image: ImageMetadata; alt: string; size?: 'medium' | 'large' };
+};
+
+const overlaySizes = {
+  small: '(max-width: 640px) 52vw, (max-width: 1300px) 25vw, 300px',
+  medium: '(max-width: 640px) 64vw, (max-width: 1300px) 31vw, 370px',
+  large: '(max-width: 640px) 88vw, (max-width: 1300px) 42vw, 505px'
+};
+
+const groups: { title: string; shots: Shot[] }[] = [
+  {
+    title: 'Среда разработки',
+    shots: [
+      {
+        image: ideOverview,
+        title: 'Общий вид интегрированной среды',
+        description: 'Редактор с подсветкой синтаксиса и окно вывода с результатом работы программы.',
+        alt: 'Окно PascalABC.NET 4.2 с исходным кодом и списком победителей турнира в окне вывода.'
+      },
+      {
+        image: intellisense,
+        title: 'IntelliSense — подсказка по точке',
+        description: 'Редактор показывает доступные методы, а для выбранного метода — его сигнатуру и описание.',
+        alt: 'Список методов IntelliSense в редакторе и всплывающая подсказка для ToArray.'
+      },
+      {
+        image: intellisenseHover,
+        title: 'IntelliSense — подсказка при наведении',
+        description: 'При наведении на имя метода редактор показывает его сигнатуру и описание, не выходя из кода.',
+        alt: 'Всплывающая подсказка с параметрами и описанием метода TrainTestSplit.'
+      },
+      {
+        image: compilerErrors,
+        title: 'Отображение ошибок компиляции',
+        description: 'Редактор подсвечивает строку с ошибкой. В окне «Список ошибок» видны сообщение компилятора, номер строки и имя файла.',
+        alt: 'В редакторе красным выделена строка с опечаткой Prntln, а в списке ошибок указано неизвестное имя.'
+      }
+    ]
+  },
+  {
+    title: 'Отладка',
+    shots: [
+      {
+        image: debuggerVariables,
+        title: 'Пошаговая отладка и просмотр переменных',
+        description: 'При остановке программы отладчик подсвечивает текущую строку. Значения и типы видны в окне «Локальные переменные», а значение отдельной переменной можно посмотреть, наведя на неё курсор прямо в коде.',
+        alt: 'Отладчик на строке 12: в окне «Локальные переменные» раскрыто множество repeated, а в редакторе показано значение массива data.'
+      },
+      {
+        image: debuggerWatch,
+        title: 'Точка останова и просмотр выражений',
+        description: 'Когда программа останавливается на точке останова, в окне «Просмотр выражений» можно вычислить выражения с текущими значениями переменных и увидеть тип результата, не меняя код.',
+        alt: 'Программа остановлена на строке 9. В окне «Просмотр выражений» видны значения x, условия x mod 2 = 0 и длины массива data.'
+      }
+    ]
+  },
+  {
+    title: 'Графика и визуализация',
+    shots: [
+      {
+        image: rayTracerCode,
+        title: 'GraphWPF — двумерная графика',
+        description: 'Программа на PascalABC.NET рассчитывает изображение трёхмерной сцены методом трассировки лучей. GraphWPF выводит готовое изображение с отражениями и тенями.',
+        alt: 'Код RayTracer3.pas в PascalABC.NET: подключение GraphWPF и операции с трёхмерными векторами.',
+        overlay: {
+          image: rayTracerRender,
+          alt: 'Результат трассировки лучей: цветные и зеркальные сферы над шахматной плоскостью.',
+          size: 'large'
+        }
+      },
+      {
+        image: coordsCode,
+        title: 'Coords — векторная графика на координатной плоскости',
+        description: 'Модуль Coords позволяет рисовать векторные объекты на координатной сетке и менять масштаб. В примере программа строит треугольник по трём точкам и подписывает длины сторон.',
+        alt: 'Код примера Coords2.pas: построение треугольника, обозначение вершин и вычисление длин сторон.',
+        overlay: {
+          image: coordsWindow,
+          alt: 'Треугольник ABC на координатной сетке с подписями длин сторон.',
+          size: 'medium'
+        }
+      }
+    ]
+  },
+  {
+    title: 'Оконные приложения',
+    shots: [
+      {
+        image: fontCode,
+        title: 'Оконное приложение — свойства шрифта',
+        description: 'Пример на WPF: выбор шрифта, размера и начертания с предварительным просмотром текста.',
+        alt: 'Код примера WPF_FontChange.pas в редакторе PascalABC.NET.',
+        overlay: {
+          image: fontWindow,
+          alt: 'Окно «Свойства шрифта» с ползунком, списком шрифтов, флажками начертания и образцом текста.'
+        }
+      }
+    ]
+  },
+  {
+    title: 'Учебные исполнители',
+    shots: [
+      {
+        image: turtleCode,
+        title: 'Исполнитель «Черепаха» — кривая Госпера',
+        description: 'Программа рекурсивно строит фрактальную кривую из простых команд движения и поворота.',
+        alt: 'Код Turtle4.pas с правилами построения кривой Госпера и командами исполнителя Turtle.',
+        overlay: {
+          image: turtleWindow,
+          alt: 'Кривая Госпера, нарисованная исполнителем «Черепаха» на координатной сетке.',
+          size: 'medium'
+        }
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout title="Скриншоты" description="Скриншоты среды разработки PascalABC.NET.">
+  <div class="page-shell screenshot-gallery">
+    <h1>Скриншоты</h1>
+    <p>Нажмите на скриншот, чтобы рассмотреть его крупнее.</p>
+    {groups.map((group) => (
+      <section>
+        <h2>{group.title}</h2>
+        <div class="shot-grid">
+          {group.shots.map(({ image, title, description, alt, overlay }) => (
+            <figure>
+              <a class:list={['shot-link', { 'shot-composite': overlay }, overlay?.size && `shot-composite-${overlay.size}`]} href={image.src} data-title={title} data-overlay={overlay?.image.src} aria-label={`Увеличить: ${title}`}>
+                <Image class="shot-base" src={image} alt={alt} format="webp" width={640} widths={[480, 640, 960, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1300px) 48vw, 580px" />
+                {overlay && <Image class="shot-overlay" src={overlay.image} alt={overlay.alt} format="webp" width={overlay.size ? 960 : 480} widths={overlay.size ? [480, 640, 960, 1200] : [320, 480, 640]} sizes={overlaySizes[overlay.size ?? 'small']} />}
+                <span aria-hidden="true" class="shot-zoom">↗</span>
+              </a>
+              <figcaption><strong>{title}</strong><p>{description}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+    <dialog aria-labelledby="shot-title">
+      <div class="viewer-toolbar">
+        <h2 id="shot-title"></h2>
+        <a class="viewer-original" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+        <a class="viewer-window" target="_blank" rel="noopener" hidden>Окно приложения ↗</a>
+        <form method="dialog"><button type="submit" aria-label="Закрыть просмотр" autofocus>×</button></form>
+      </div>
+      <div class="viewer-frame">
+        <img class="viewer-image shot-base" alt="" />
+        <img class="shot-overlay" alt="" hidden />
+      </div>
+      <div class="viewer-navigation">
+        <button type="button" class="viewer-prev" aria-label="Предыдущий скриншот">←</button>
+        <span class="viewer-count"></span>
+        <button type="button" class="viewer-next" aria-label="Следующий скриншот">→</button>
+      </div>
+    </dialog>
+  </div>
+</BaseLayout>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.shot-link')];
+  const viewer = document.querySelector<HTMLDialogElement>('.screenshot-gallery dialog');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const title = viewer.querySelector('#shot-title')!;
+    const image = viewer.querySelector<HTMLImageElement>('.viewer-image')!;
+    const original = viewer.querySelector<HTMLAnchorElement>('.viewer-original')!;
+    const frame = viewer.querySelector('.viewer-frame')!;
+    const overlayImage = frame.querySelector<HTMLImageElement>('.shot-overlay')!;
+    const windowLink = viewer.querySelector<HTMLAnchorElement>('.viewer-window')!;
+    const count = viewer.querySelector('.viewer-count')!;
+    const prev = viewer.querySelector<HTMLButtonElement>('.viewer-prev')!;
+    const next = viewer.querySelector<HTMLButtonElement>('.viewer-next')!;
+    let active = 0;
+    let opener: HTMLAnchorElement | undefined;
+
+    function show(index: number) {
+      active = (index + links.length) % links.length;
+      const link = links[active];
+      title.textContent = link.dataset.title ?? '';
+      image.alt = link.querySelector('img')?.alt ?? '';
+      image.src = original.href = link.href;
+      const overlaySrc = link.dataset.overlay;
+      const large = link.classList.contains('shot-composite-large');
+      frame.classList.toggle('shot-composite', Boolean(overlaySrc));
+      frame.classList.toggle('shot-composite-medium', link.classList.contains('shot-composite-medium'));
+      frame.classList.toggle('shot-composite-large', large);
+      windowLink.hidden = overlayImage.hidden = !overlaySrc;
+      original.textContent = overlaySrc ? 'Код в IDE ↗' : 'Открыть оригинал ↗';
+      windowLink.textContent = large ? 'Окно рендера ↗' : 'Окно приложения ↗';
+      if (overlaySrc) {
+        overlayImage.alt = link.querySelector<HTMLImageElement>('.shot-overlay')?.alt ?? '';
+        overlayImage.src = windowLink.href = overlaySrc;
+      }
+      count.textContent = `${active + 1} / ${links.length}`;
+    }
+
+    links.forEach((link, index) => link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      show(index);
+      viewer.showModal();
+    }));
+    prev.addEventListener('click', () => show(active - 1));
+    next.addEventListener('click', () => show(active + 1));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener('close', () => opener?.focus());
+  }
+</script>
+
+<style>
+  .screenshot-gallery { max-width: 1180px; }
+  .screenshot-gallery section { margin-top: 24px; }
+  .screenshot-gallery section h2 { font-size: 19px; margin: 0 0 12px; }
+  .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  figure { margin: 0; min-width: 0; }
+  .shot-link { display: block; position: relative; border: 1px solid var(--line); border-radius: 6px; background: #f5f7f8; cursor: zoom-in; }
+  .shot-link .shot-base { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: contain; border-radius: inherit; }
+  .shot-composite { position: relative; aspect-ratio: 10 / 7; background: #edf1f4; }
+  .shot-composite .shot-base { width: 92%; height: auto; margin: 0; border-radius: 5px; }
+  .shot-composite .shot-overlay:not([hidden]) { position: absolute; right: 2%; bottom: 4%; width: 51%; height: auto; border: 1px solid #aeb8bf; border-radius: 5px; box-shadow: 0 4px 16px #17253359; }
+  :is(.shot-composite-medium, .shot-composite-large) { aspect-ratio: 10 / 8.2; }
+  .shot-composite-medium .shot-overlay:not([hidden]) { bottom: 3%; width: 64%; }
+  .shot-composite-large .shot-overlay:not([hidden]) { bottom: 3%; width: 87%; }
+  .shot-link:hover { border-color: var(--accent); }
+  .shot-zoom { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  figcaption { margin-top: 8px; }
+  figcaption p { margin: 2px 0 0; color: var(--muted); }
+  dialog { width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+  dialog::backdrop { background: rgb(0 0 0 / 72%); }
+  .viewer-toolbar, .viewer-navigation { display: flex; align-items: center; gap: 10px; }
+  .viewer-toolbar { flex-wrap: wrap; margin-bottom: 8px; }
+  .viewer-toolbar h2 { flex: 1 1 180px; margin: 0; font-size: 16px; }
+  .viewer-image { display: block; max-width: 100%; max-height: 76dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+  .viewer-frame.shot-composite { width: min(1180px, calc(100vw - 52px), 106dvh); }
+  .viewer-frame:is(.shot-composite-medium, .shot-composite-large) { width: min(1180px, calc(100vw - 52px), 91dvh); }
+  .viewer-navigation { justify-content: center; margin-top: 8px; }
+  dialog button { min-width: 36px; min-height: 36px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  @media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; } }
+</style>
