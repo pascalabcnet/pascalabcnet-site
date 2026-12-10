@@ -19,21 +19,6 @@ translationStatus: translated
 
 </div>
 
-## Lead Developer
-
-<div class="developer-grid developer-grid-single">
-  <article class="developer-card">
-    <img src="/images/developers/ivan-bondarev.jpg" alt="Ivan Bondarev" width="160" height="200" loading="lazy">
-    <div>
-      <h3>Bondarev Ivan</h3>
-      <p>Aggrosoft, Germany. Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2007.</p>
-      <p>Works on: <em>Semantic analysis, code generation, debugger, IntelliSense, auto-formatting and refactoring</em>.</p>
-      <p class="developer-contact">E-mail: <a href="mailto:ibond84@googlemail.com">ibond84@googlemail.com</a><br>Telegram: <a href="https://t.me/ibond84" target="_blank" rel="noopener noreferrer">@ibond84</a></p>
-    </div>
-  </article>
-
-</div>
-
 ## Developers
 
 <div class="developer-grid">
@@ -54,6 +39,15 @@ translationStatus: translated
       <p>Master's graduate in Fundamental Informatics and Information Technology from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University.</p>
       <p>Works on: <em>Refactoring of the compilation and IntelliSense subsystems, implementation of multilingual support in the PascalABC.NET platform, SPython language</em>.</p>
       <p class="developer-contact">E-mail: <a href="mailto:azemlyak@sfedu.ru">azemlyak@sfedu.ru</a><br>Telegram: <a href="https://t.me/shubert04" target="_blank" rel="noopener noreferrer">@shubert04</a></p>
+    </div>
+  </article>
+  <article class="developer-card">
+    <img src="/images/developers/marina-tkachenko.png" alt="Marina Tkachenko" width="160" height="200" loading="lazy">
+    <div>
+      <h3>Tkachenko Marina</h3>
+      <p>Holds a bachelor's degree in Fundamental Informatics and Information Technology from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University.</p>
+      <p>Works on: <em>implementation of <code>async</code> and <code>await</code></em>.</p>
+      <p class="developer-contact">E-mail: <a href="mailto:matkachen@sfedu.ru">matkachen@sfedu.ru</a></p>
     </div>
   </article>
 </div>
@@ -80,6 +74,7 @@ translationStatus: translated
   <article><p><strong>Konoplev Evgeny</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2011.</p><p>Worked on: <em>OpenMP</em>.</p></article>
   <article><p><strong>Zarubin Mikhail</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2010.</p><p>Worked on: <em>Preprocessor, aspects, KuMir language</em>.</p></article>
   <article><p><strong>Ivanov Sergey</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2008.</p><p>Worked on: <em>Semantic analysis, code generation, templates</em>.</p></article>
+  <article><p><strong>Bondarev Ivan</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2007. Supported the project until 2026.</p><p>Worked on: <em>Semantic analysis, code generation, debugger, IntelliSense, auto-formatting and refactoring</em>.</p><p class="developer-contact">Telegram: <a href="https://t.me/ibond84" target="_blank" rel="noopener noreferrer">@ibond84</a></p></article>
   <article><p><strong>Tkachuk Alexander</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2007.</p><p>Worked on: <em>Parsers, semantic analysis, code generation, IDE</em>.</p><p class="developer-contact">Telegram: <a href="https://t.me/Alexandr_tka" target="_blank" rel="noopener noreferrer">@Alexandr_tka</a></p></article>
   <article><p><strong>Vodolazov Nikolay</strong><br>Graduated from the Faculty of Mathematics, Mechanics and Computer Science of Southern Federal University in 2007.</p><p>Worked on: <em>Syntax tree to semantic tree converter (compiler middle-end)</em>.</p></article>
 </div>

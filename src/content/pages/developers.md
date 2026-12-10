@@ -17,21 +17,6 @@ description: Команда разработчиков PascalABC.NET и учас
 
 </div>
 
-## Ведущий разработчик
-
-<div class="developer-grid developer-grid-single">
-  <article class="developer-card">
-    <img src="/images/developers/ivan-bondarev.jpg" alt="Иван Бондарев" width="160" height="200" loading="lazy">
-    <div>
-      <h3>Бондарев Иван</h3>
-      <p>Aggrosoft, Германия. Закончил мехмат ЮФУ в 2007 году.</p>
-      <p>Занимается: <em>Семантический анализ, генерация кода, отладчик, IntelliSense, автоформатирование и рефакторинг</em>.</p>
-      <p class="developer-contact">E-mail: <a href="mailto:ibond84@googlemail.com">ibond84@googlemail.com</a><br>Telegram: <a href="https://t.me/ibond84" target="_blank" rel="noopener noreferrer">@ibond84</a></p>
-    </div>
-  </article>
-
-</div>
-
 ## Разработчики
 
 <div class="developer-grid">
@@ -52,6 +37,15 @@ description: Команда разработчиков PascalABC.NET и учас
       <p>Магистр направления ФИИТ мехмата ЮФУ.</p>
       <p>Занимается: <em>Рефакторинг подсистем компиляции и IntelliSense, реализация многоязычности на платформе PascalABC.NET, язык SPython</em>.</p>
       <p class="developer-contact">E-mail: <a href="mailto:azemlyak@sfedu.ru">azemlyak@sfedu.ru</a><br>Telegram: <a href="https://t.me/shubert04" target="_blank" rel="noopener noreferrer">@shubert04</a></p>
+    </div>
+  </article>
+  <article class="developer-card">
+    <img src="/images/developers/marina-tkachenko.png" alt="Марина Ткаченко" width="160" height="200" loading="lazy">
+    <div>
+      <h3>Ткаченко Марина</h3>
+      <p>Бакалавр направления ФИИТ мехмата ЮФУ.</p>
+      <p>Занимается: <em>реализация <code>async</code> и <code>await</code></em>.</p>
+      <p class="developer-contact">E-mail: <a href="mailto:matkachen@sfedu.ru">matkachen@sfedu.ru</a></p>
     </div>
   </article>
 </div>
@@ -78,6 +72,7 @@ description: Команда разработчиков PascalABC.NET и учас
   <article><p><strong>Коноплев Евгений</strong><br>В 2011 году закончил мехмат ЮФУ.</p><p>Занимался: <em>OpenMP</em>.</p></article>
   <article><p><strong>Зарубин Михаил</strong><br>В 2010 году закончил мехмат ЮФУ.</p><p>Занимался: <em>Препроцессор, аспекты, язык КуМир</em>.</p></article>
   <article><p><strong>Иванов Сергей</strong><br>В 2008 году закончил мехмат ЮФУ.</p><p>Занимался: <em>Семантический анализ, генерация кода, шаблоны</em>.</p></article>
+  <article><p><strong>Бондарев Иван</strong><br>В 2007 году закончил мехмат ЮФУ. Поддерживал проект до 2026 года.</p><p>Занимался: <em>Семантический анализ, генерация кода, отладчик, IntelliSense, автоформатирование и рефакторинг</em>.</p><p class="developer-contact">Telegram: <a href="https://t.me/ibond84" target="_blank" rel="noopener noreferrer">@ibond84</a></p></article>
   <article><p><strong>Ткачук Александр</strong><br>В 2007 году закончил мехмат ЮФУ.</p><p>Занимался: <em>Парсеры, семантический анализ, генерация кода, оболочка</em>.</p><p class="developer-contact">Telegram: <a href="https://t.me/Alexandr_tka" target="_blank" rel="noopener noreferrer">@Alexandr_tka</a></p></article>
   <article><p><strong>Водолазов Николай</strong><br>В 2007 году закончил мехмат ЮФУ.</p><p>Занимался: <em>Конвертер синтаксического дерева в семантическое (middle-end compiler)</em>.</p></article>
 </div>
