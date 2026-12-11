@@ -10,19 +10,28 @@ import debuggerVariables from '../assets/screenshots/debugger-variables.png';
 import debuggerWatch from '../assets/screenshots/debugger-watch.png';
 import fontCode from '../assets/screenshots/wpf-font-code.png';
 import fontWindow from '../assets/screenshots/wpf-font-window.png';
+import avaloniaEditLinux from '../assets/screenshots/avaloniaedit-alt-linux.png';
+import vscodeMnist from '../assets/screenshots/vscode-mlabc-mnist-confusion-matrix.png';
+import validationCurveCode from '../assets/screenshots/mlabc-validation-curve-code.png';
+import validationCurvePlot from '../assets/screenshots/mlabc-validation-curve-plot.png';
 import rayTracerCode from '../assets/screenshots/graphwpf-raytracer-code.png';
 import rayTracerRender from '../assets/screenshots/graphwpf-raytracer-render.png';
 import coordsCode from '../assets/screenshots/coords-triangle-code.png';
 import coordsWindow from '../assets/screenshots/coords-triangle-window.png';
+import wpfObjectsCode from '../assets/screenshots/wpfobjects-shapes-code.png';
+import wpfObjectsWindow from '../assets/screenshots/wpfobjects-shapes-window.png';
+import graph3dCode from '../assets/screenshots/graph3d-planets-code.png';
+import graph3dWindow from '../assets/screenshots/graph3d-planets-window.png';
 import turtleCode from '../assets/screenshots/turtle-gosper-code.png';
 import turtleWindow from '../assets/screenshots/turtle-gosper-window.png';
+import lightPt from '../assets/screenshots/lightpt-task-check.png';
 
 type Shot = {
   image: ImageMetadata;
   title: string;
   description: string;
   alt: string;
-  overlay?: { image: ImageMetadata; alt: string; size?: 'medium' | 'large' };
+  overlay?: { image: ImageMetadata; alt: string; size?: 'medium' | 'large'; alignWithinBase?: boolean; compact?: boolean };
 };
 
 const overlaySizes = {
@@ -102,6 +111,28 @@ const groups: { title: string; shots: Shot[] }[] = [
           alt: 'Треугольник ABC на координатной сетке с подписями длин сторон.',
           size: 'medium'
         }
+      },
+      {
+        image: wpfObjectsCode,
+        title: 'WPFObjects — векторные графические объекты',
+        description: 'Фигуры автоматически перерисовываются при изменении свойств. В этом примере программа увеличивает радиусы кругов, перемещает эллипсы с анимацией и добавляет обводку некоторым многоугольникам.',
+        alt: 'Код примера gr_ObjectsAsSeq.pas: создание векторных фигур и изменение их свойств.',
+        overlay: {
+          image: wpfObjectsWindow,
+          alt: 'Окно графики WPF с разноцветными кругами, эллипсами и многоугольниками.',
+          size: 'medium'
+        }
+      },
+      {
+        image: graph3dCode,
+        title: 'Graph3D — трёхмерная графика и анимация',
+        description: 'В трёхмерной сцене с текстурами орбиты строятся по параметрическим траекториям. Положение Земли и Луны программа обновляет на каждом кадре, а Луна и её орбита — дочерние объекты Земли и движутся вместе с ней.',
+        alt: 'Код PlanetsRotateFrBased.pas: текстуры сфер, параметрические орбиты, дочерние объекты и обработчик OnDrawFrame.',
+        overlay: {
+          image: graph3dWindow,
+          alt: 'Солнце, Земля и Луна с текстурами и линиями орбит на фоне звёздного неба.',
+          size: 'large'
+        }
       }
     ]
   },
@@ -117,11 +148,39 @@ const groups: { title: string; shots: Shot[] }[] = [
           image: fontWindow,
           alt: 'Окно «Свойства шрифта» с ползунком, списком шрифтов, флажками начертания и образцом текста.'
         }
+      },
+      {
+        image: avaloniaEditLinux,
+        title: 'Avalonia — кроссплатформенные оконные приложения',
+        description: 'Пример текстового редактора на AvaloniaEdit запущен из PascalABC.NET под .NET 10 в «Альт Образование 11.2». Пакеты Avalonia и AvaloniaEdit подключены из NuGet директивами {$package ...}.',
+        alt: 'В «Альт Образование 11.2» поверх PascalABC.NET с директивами NuGet открыто окно приложения на AvaloniaEdit с подсветкой кода.'
       }
     ]
   },
   {
-    title: 'Учебные исполнители',
+    title: 'Машинное обучение',
+    shots: [
+      {
+        image: vscodeMnist,
+        title: 'MLABC в VS Code — распознавание рукописных цифр',
+        description: 'Пример обучает модель RandomForest на встроенном в PascalABC.NET наборе данных MNISTSmall. На тестовой выборке доля верных предсказаний (Accuracy) составила 91,3 %. Матрица ошибок (ConfusionMatrix) показывает, какие цифры модель путает: она выведена в терминале и визуализирована в PlotML.',
+        alt: 'Код модели RandomForestClassifier в VS Code, матрица ошибок в терминале и тепловая карта PlotML с точностью 91,3 %.'
+      },
+      {
+        image: validationCurveCode,
+        title: 'MLABC в основной IDE — валидационные кривые',
+        description: 'На синтетических данных MakeCircles программа сравнивает точность дерева решений при глубине от 1 до 10. PlotML показывает точность на обучении и при пятикратной кросс-валидации: после глубины 4 точность на обучении растёт, а на валидации снижается — признак переобучения.',
+        alt: 'Код Validation_Curves.pas в PascalABC.NET: дерево решений, метрика Accuracy и стратифицированная кросс-валидация на пяти блоках.',
+        overlay: {
+          image: validationCurvePlot,
+          alt: 'График PlotML: обучающая кривая растёт, а валидационная достигает максимума при глубине дерева 4 и затем снижается.',
+          alignWithinBase: true
+        }
+      }
+    ]
+  },
+  {
+    title: 'Обучение программированию',
     shots: [
       {
         image: turtleCode,
@@ -131,8 +190,15 @@ const groups: { title: string; shots: Shot[] }[] = [
         overlay: {
           image: turtleWindow,
           alt: 'Кривая Госпера, нарисованная исполнителем «Черепаха» на координатной сетке.',
-          size: 'medium'
+          size: 'medium',
+          compact: true
         }
+      },
+      {
+        image: lightPt,
+        title: 'LightPT — автоматическая проверка заданий',
+        description: 'LightPT незаметно проверяет решение на дополнительных тестах. В примере основной запуск прошёл успешно, но один из тестов выявил ошибку. В окне вывода показаны тестовые данные, полученный и ожидаемый результаты.',
+        alt: 'В PascalABC.NET открыто задание на списки. В окне вывода LightPT показывает тест, на котором решение дало неверный результат.'
       }
     ]
   }
@@ -149,7 +215,7 @@ const groups: { title: string; shots: Shot[] }[] = [
         <div class="shot-grid">
           {group.shots.map(({ image, title, description, alt, overlay }) => (
             <figure>
-              <a class:list={['shot-link', { 'shot-composite': overlay }, overlay?.size && `shot-composite-${overlay.size}`]} href={image.src} data-title={title} data-overlay={overlay?.image.src} aria-label={`Увеличить: ${title}`}>
+              <a class:list={['shot-link', { 'shot-composite': overlay, 'shot-composite-aligned': overlay?.alignWithinBase, 'shot-composite-compact': overlay?.compact }, overlay?.size && `shot-composite-${overlay.size}`]} href={image.src} data-title={title} data-overlay={overlay?.image.src} aria-label={`Увеличить: ${title}`}>
                 <Image class="shot-base" src={image} alt={alt} format="webp" width={640} widths={[480, 640, 960, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1300px) 48vw, 580px" />
                 {overlay && <Image class="shot-overlay" src={overlay.image} alt={overlay.alt} format="webp" width={overlay.size ? 960 : 480} widths={overlay.size ? [480, 640, 960, 1200] : [320, 480, 640]} sizes={overlaySizes[overlay.size ?? 'small']} />}
                 <span aria-hidden="true" class="shot-zoom">↗</span>
@@ -205,6 +271,8 @@ const groups: { title: string; shots: Shot[] }[] = [
       const overlaySrc = link.dataset.overlay;
       const large = link.classList.contains('shot-composite-large');
       frame.classList.toggle('shot-composite', Boolean(overlaySrc));
+      frame.classList.toggle('shot-composite-aligned', link.classList.contains('shot-composite-aligned'));
+      frame.classList.toggle('shot-composite-compact', link.classList.contains('shot-composite-compact'));
       frame.classList.toggle('shot-composite-medium', link.classList.contains('shot-composite-medium'));
       frame.classList.toggle('shot-composite-large', large);
       windowLink.hidden = overlayImage.hidden = !overlaySrc;
@@ -248,9 +316,10 @@ const groups: { title: string; shots: Shot[] }[] = [
   .shot-composite { position: relative; aspect-ratio: 10 / 7; background: #edf1f4; }
   .shot-composite .shot-base { width: 92%; height: auto; margin: 0; border-radius: 5px; }
   .shot-composite .shot-overlay:not([hidden]) { position: absolute; right: 2%; bottom: 4%; width: 51%; height: auto; border: 1px solid #aeb8bf; border-radius: 5px; box-shadow: 0 4px 16px #17253359; }
-  :is(.shot-composite-medium, .shot-composite-large) { aspect-ratio: 10 / 8.2; }
+  :is(.shot-composite-medium, .shot-composite-large):not(.shot-composite-compact) { aspect-ratio: 10 / 8.2; }
   .shot-composite-medium .shot-overlay:not([hidden]) { bottom: 3%; width: 64%; }
   .shot-composite-large .shot-overlay:not([hidden]) { bottom: 3%; width: 87%; }
+  .shot-composite-aligned .shot-overlay:not([hidden]) { bottom: 14%; }
   .shot-link:hover { border-color: var(--accent); }
   .shot-zoom { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
   figcaption { margin-top: 8px; }
@@ -262,7 +331,7 @@ const groups: { title: string; shots: Shot[] }[] = [
   .viewer-toolbar h2 { flex: 1 1 180px; margin: 0; font-size: 16px; }
   .viewer-image { display: block; max-width: 100%; max-height: 76dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
   .viewer-frame.shot-composite { width: min(1180px, calc(100vw - 52px), 106dvh); }
-  .viewer-frame:is(.shot-composite-medium, .shot-composite-large) { width: min(1180px, calc(100vw - 52px), 91dvh); }
+  .viewer-frame:is(.shot-composite-medium, .shot-composite-large):not(.shot-composite-compact) { width: min(1180px, calc(100vw - 52px), 91dvh); }
   .viewer-navigation { justify-content: center; margin-top: 8px; }
   dialog button { min-width: 36px; min-height: 36px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
   @media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; } }
