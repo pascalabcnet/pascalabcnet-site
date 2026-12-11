@@ -2,6 +2,7 @@ import type { Locale } from './ui';
 
 const pairs: Record<string, string> = {
   '/': '/en/',
+  '/screenshots/': '/en/screenshots/',
   '/articles/': '/en/articles/',
   '/articles/priorityqueue-dotnet10/': '/en/articles/priorityqueue-dotnet10/',
   '/articles/dijkstra/': '/en/articles/dijkstra/',

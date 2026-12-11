@@ -10,6 +10,7 @@ export const navigationEn: NavigationGroup[] = [
   ] },
   { label: 'Documentation', children: [
     { label: 'Articles', href: '/en/articles/' },
+    { label: 'Screenshots', href: '/en/screenshots/' },
     ...(import.meta.env.DEV ? [{ label: guideUI.en.devMenu, href: '/language-guide/' }] : []),
     { label: 'PascalABC.NET in Y minutes', href: externalLinks.yMinutesEnglish, external: true, key: 'yMinutesEnglish' }
   ] },
