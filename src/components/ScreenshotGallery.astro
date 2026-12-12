@@ -5,7 +5,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Locale } from '../i18n/ui';
 import ideOverview from '../assets/screenshots/ide-overview.png';
 import intellisense from '../assets/screenshots/intellisense-member-list.png';
+import vscodeCompletion from '../assets/screenshots/vscode-member-completion.png';
 import intellisenseHover from '../assets/screenshots/intellisense-hover.png';
+import vscodeHover from '../assets/screenshots/vscode-hover-light.png';
 import compilerErrors from '../assets/screenshots/compiler-errors.png';
 import debuggerVariables from '../assets/screenshots/debugger-variables.png';
 import debuggerWatch from '../assets/screenshots/debugger-watch.png';
@@ -26,19 +28,25 @@ import graph3dWindow from '../assets/screenshots/graph3d-planets-window.png';
 import turtleCode from '../assets/screenshots/turtle-gosper-code.png';
 import turtleWindow from '../assets/screenshots/turtle-gosper-window.png';
 import lightPt from '../assets/screenshots/lightpt-task-check.png';
+import robotCode from '../assets/screenshots/robot-cc18-code.png';
+import robotWindow from '../assets/screenshots/robot-cc18-window.png';
+import pt4Code from '../assets/screenshots/pt4-case9-code.png';
+import pt4Window from '../assets/screenshots/pt4-case9-window.png';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const en = locale === 'en';
 const ui = en ? {
   title: 'Screenshots', description: 'Screenshots of the PascalABC.NET development environment.',
-  intro: 'Select a screenshot to enlarge it.', zoom: 'Enlarge',
-  original: 'Open original', code: 'Code in the IDE', render: 'Render window', app: 'Application window',
+  intro: 'Examples of PascalABC.NET in action: developing and debugging programs, computer graphics, desktop applications, data analysis, machine learning, and tools for teaching programming.',
+  hint: 'Select a screenshot to enlarge it.', zoom: 'Enlarge',
+  original: 'Open original', code: 'Code in the IDE', executor: 'Executor window', taskbook: 'Taskbook window', graphics: 'Graphics window', app: 'Application window',
   close: 'Close viewer', previous: 'Previous screenshot', next: 'Next screenshot'
 } : {
   title: 'Скриншоты', description: 'Скриншоты среды разработки PascalABC.NET.',
-  intro: 'Нажмите на скриншот, чтобы рассмотреть его крупнее.', zoom: 'Увеличить',
-  original: 'Открыть оригинал', code: 'Код в IDE', render: 'Окно рендера', app: 'Окно приложения',
+  intro: 'Примеры работы в PascalABC.NET: разработка и отладка программ, компьютерная графика, оконные приложения, анализ данных, машинное обучение и инструменты обучения программированию.',
+  hint: 'Нажмите на скриншот, чтобы рассмотреть его крупнее.', zoom: 'Увеличить',
+  original: 'Открыть оригинал', code: 'Код в IDE', executor: 'Окно исполнителя', taskbook: 'Окно задачника', graphics: 'Графическое окно', app: 'Окно приложения',
   close: 'Закрыть просмотр', previous: 'Предыдущий скриншот', next: 'Следующий скриншот'
 };
 
@@ -47,7 +55,7 @@ type Shot = {
   title: string;
   description: string;
   alt: string;
-  overlay?: { image: ImageMetadata; alt: string; size?: 'medium' | 'large'; alignWithinBase?: boolean; compact?: boolean };
+  overlay?: { image: ImageMetadata; alt: string; label?: string; size?: 'medium' | 'large'; alignWithinBase?: boolean; compact?: boolean };
 };
 
 const overlaySizes = {
@@ -55,6 +63,10 @@ const overlaySizes = {
   medium: '(max-width: 640px) 64vw, (max-width: 1300px) 31vw, 370px',
   large: '(max-width: 640px) 88vw, (max-width: 1300px) 42vw, 505px'
 };
+
+const hoverDescription = en
+  ? "Hovering over a method name displays its signature and description in the editor."
+  : 'При наведении на имя метода редактор показывает его сигнатуру и описание.';
 
 const groups: { title: string; shots: Shot[] }[] = [
   {
@@ -67,22 +79,34 @@ const groups: { title: string; shots: Shot[] }[] = [
         alt: en ? "PascalABC.NET 4.2 with source code and a list of tournament winners in the Output window." : 'Окно PascalABC.NET 4.2 с исходным кодом и списком победителей турнира в окне вывода.'
       },
       {
-        image: intellisense,
-        title: en ? "IntelliSense — member completion" : 'IntelliSense — подсказка по точке',
-        description: en ? "Type a dot to see available methods. Selecting a method shows its signature and description." : 'Редактор показывает доступные методы, а для выбранного метода — его сигнатуру и описание.',
-        alt: en ? "The IntelliSense method list and the tooltip for ToArray." : 'Список методов IntelliSense в редакторе и всплывающая подсказка для ToArray.'
-      },
-      {
-        image: intellisenseHover,
-        title: en ? "IntelliSense — hover tooltips" : 'IntelliSense — подсказка при наведении',
-        description: en ? "Hover over a method name to see its signature and description without leaving the editor." : 'При наведении на имя метода редактор показывает его сигнатуру и описание, не выходя из кода.',
-        alt: en ? "A tooltip showing the parameters and description of TrainTestSplit." : 'Всплывающая подсказка с параметрами и описанием метода TrainTestSplit.'
-      },
-      {
         image: compilerErrors,
         title: en ? "Compiler errors" : 'Отображение ошибок компиляции',
         description: en ? "The editor highlights the line with the error. The Error List shows the compiler message, line number, and file name." : 'Редактор подсвечивает строку с ошибкой. В окне «Список ошибок» видны сообщение компилятора, номер строки и имя файла.',
         alt: en ? "The misspelled name Prntln is highlighted in red and reported as unknown in the Error List." : 'В редакторе красным выделена строка с опечаткой Prntln, а в списке ошибок указано неизвестное имя.'
+      },
+      {
+        image: intellisense,
+        title: en ? "IntelliSense in the PascalABC.NET IDE — member completion" : 'IntelliSense в основной IDE — подсказка по точке',
+        description: en ? "Typing a dot opens a list of methods and properties. A tooltip shows the signature of the selected method." : 'По точке выпадает список методов и свойств, а для текущего элемента списка — сигнатура метода.',
+        alt: en ? "Completion in the PascalABC.NET IDE after a Where call, with ToArray selected and its return type shown." : 'Подсказка по точке в основной IDE после вызова Where: выбран ToArray и показан тип результата.'
+      },
+      {
+        image: vscodeCompletion,
+        title: en ? "IntelliSense in VS Code — member completion" : 'IntelliSense в VS Code — подсказка по точке',
+        description: en ? "After you type a dot, the completion list filters methods as you type and shows the signature of the selected method." : 'Подсказка по точке предлагает методы, отфильтрованные по набранным символам, а также показывает сигнатуру выбранного метода.',
+        alt: en ? "VS Code completion after a Where call, with ToArray selected and its return type shown." : 'Автодополнение в VS Code после вызова Where: выбран ToArray и показан тип результата.'
+      },
+      {
+        image: intellisenseHover,
+        title: en ? "IntelliSense in the PascalABC.NET IDE — hover tooltips" : 'IntelliSense в основной IDE — подсказка при наведении',
+        description: hoverDescription,
+        alt: en ? "A tooltip showing the parameters and description of TrainTestSplit." : 'Всплывающая подсказка с параметрами и описанием метода TrainTestSplit.'
+      },
+      {
+        image: vscodeHover,
+        title: en ? "IntelliSense in VS Code — hover tooltips" : 'IntelliSense в VS Code — подсказка при наведении',
+        description: hoverDescription,
+        alt: en ? "VS Code tooltip showing the signature and description of Metrics.Accuracy." : 'Подсказка в VS Code с сигнатурой и описанием метода Metrics.Accuracy.'
       }
     ]
   },
@@ -113,6 +137,7 @@ const groups: { title: string; shots: Shot[] }[] = [
         alt: en ? "RayTracer3.pas in PascalABC.NET: the GraphWPF import and operations on 3D vectors." : 'Код RayTracer3.pas в PascalABC.NET: подключение GraphWPF и операции с трёхмерными векторами.',
         overlay: {
           image: rayTracerRender,
+          label: ui.graphics,
           alt: en ? "A ray-traced scene with colored and mirrored spheres above a checkered plane." : 'Результат трассировки лучей: цветные и зеркальные сферы над шахматной плоскостью.',
           size: 'large'
         }
@@ -146,6 +171,7 @@ const groups: { title: string; shots: Shot[] }[] = [
         alt: en ? "PlanetsRotateFrBased.pas: sphere textures, parametric orbits, child objects, and the OnDrawFrame handler." : 'Код PlanetsRotateFrBased.pas: текстуры сфер, параметрические орбиты, дочерние объекты и обработчик OnDrawFrame.',
         overlay: {
           image: graph3dWindow,
+          label: ui.graphics,
           alt: en ? "The textured Sun, Earth, and Moon with orbit paths against a starry background." : 'Солнце, Земля и Луна с текстурами и линиями орбит на фоне звёздного неба.',
           size: 'large'
         }
@@ -205,6 +231,7 @@ const groups: { title: string; shots: Shot[] }[] = [
         alt: en ? "Turtle4.pas with the rules for the Gosper curve and Turtle drawing commands." : 'Код Turtle4.pas с правилами построения кривой Госпера и командами исполнителя Turtle.',
         overlay: {
           image: turtleWindow,
+          label: ui.executor,
           alt: en ? "A Gosper curve drawn by Turtle on a coordinate grid." : 'Кривая Госпера, нарисованная исполнителем «Черепаха» на координатной сетке.',
           size: 'medium',
           compact: true
@@ -213,8 +240,34 @@ const groups: { title: string; shots: Shot[] }[] = [
       {
         image: lightPt,
         title: en ? "LightPT — automated exercise checking" : 'LightPT — автоматическая проверка заданий',
-        description: en ? "LightPT runs additional tests in the background. The sample run succeeds, but a separate test catches an error. The Output window shows the test input, the actual result, and the expected result." : 'LightPT незаметно проверяет решение на дополнительных тестах. В примере основной запуск прошёл успешно, но один из тестов выявил ошибку. В окне вывода показаны тестовые данные, полученный и ожидаемый результаты.',
-        alt: en ? "A list exercise in PascalABC.NET and the failing test reported by LightPT in the Output window." : 'В PascalABC.NET открыто задание на списки. В окне вывода LightPT показывает тест, на котором решение дало неверный результат.'
+        description: en ? "The exercise asks for the Robot’s new coordinates after a move. The solution handles NE correctly, but LightPT catches an error on the NW command in an additional test: the program returns (4, 4) instead of (4, 6)." : 'В задаче нужно найти новые координаты Робота после перемещения. Решение верно обрабатывает команду NE, но на дополнительном тесте LightPT находит ошибку для команды NW: программа выдаёт (4, 4) вместо (4, 6).',
+        alt: en ? "The Robot movement exercise in PascalABC.NET, with the failing NW test in the LightPT output." : 'Задача о перемещении Робота в PascalABC.NET. В окне вывода LightPT показан неудачный тест для команды NW.'
+      },
+      {
+        image: robotCode,
+        title: en ? "Robot" : 'Исполнитель «Робот»',
+        description: en ? "Robot introduces school students to programming. It is especially useful for teaching loops, nested loops and procedures." : 'Школьный исполнитель «Робот» предназначен для начального обучения программированию и особенно подходит для изучения таких тем, как циклы, вложенные циклы и процедуры.',
+        alt: en ? "PascalABC.NET code for task cc18 using the Robot module." : 'Код решения задания cc18 с модулем Robot в PascalABC.NET.',
+        overlay: {
+          image: robotWindow,
+          label: ui.executor,
+          size: 'medium',
+          compact: true,
+          alt: en ? "Seven cells painted green and a message confirming that the Robot completed the task." : 'Семь клеток закрашены зелёным. Робот сообщает, что задание выполнено.'
+        }
+      },
+      {
+        image: pt4Code,
+        title: en ? "Programming Taskbook — interactive programming exercises" : 'Programming Taskbook — электронный задачник по программированию',
+        description: en ? "Programming Taskbook contains over 1,000 automatically graded exercises, from elementary problems to tasks involving files, recursion, trees and tables." : 'Электронный задачник Programming Taskbook содержит более 1000 автоматически проверяемых заданий — от элементарных задач до задач на работу с файлами, рекурсию, деревья и таблицы.',
+        alt: en ? "Case9.pas uses the PT4 module and a case statement to determine the number of days in a month." : 'Код Case9.pas с модулем PT4. Оператор case определяет число дней в месяце.',
+        overlay: {
+          image: pt4Window,
+          label: ui.taskbook,
+          size: 'large',
+          compact: true,
+          alt: en ? "Programming Taskbook shows July 30 as the input and July 31 as the result. All nine tests passed." : 'Окно Programming Taskbook: исходная дата — 30 июля, следующая — 31 июля. Пройдены 9 тестов из 9.'
+        }
       }
     ]
   }
@@ -225,13 +278,14 @@ const groups: { title: string; shots: Shot[] }[] = [
   <div class="page-shell screenshot-gallery">
     <h1>{ui.title}</h1>
     <p>{ui.intro}</p>
+    <p>{ui.hint}</p>
     {groups.map((group) => (
       <section>
         <h2>{group.title}</h2>
         <div class="shot-grid">
           {group.shots.map(({ image, title, description, alt, overlay }) => (
             <figure>
-              <a class:list={['shot-link', { 'shot-composite': overlay, 'shot-composite-aligned': overlay?.alignWithinBase, 'shot-composite-compact': overlay?.compact }, overlay?.size && `shot-composite-${overlay.size}`]} href={image.src} data-title={title} data-overlay={overlay?.image.src} aria-label={`${ui.zoom}: ${title}`}>
+              <a class:list={['shot-link', { 'shot-composite': overlay, 'shot-composite-aligned': overlay?.alignWithinBase, 'shot-composite-compact': overlay?.compact }, overlay?.size && `shot-composite-${overlay.size}`]} href={image.src} data-title={title} data-overlay={overlay?.image.src} data-window-label={overlay?.label ?? ui.app} aria-label={`${ui.zoom}: ${title}`}>
                 <Image class="shot-base" src={image} alt={alt} format="webp" width={640} widths={[480, 640, 960, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1300px) 48vw, 580px" />
                 {overlay && <Image class="shot-overlay" src={overlay.image} alt={overlay.alt} format="webp" width={overlay.size ? 960 : 480} widths={overlay.size ? [480, 640, 960, 1200] : [320, 480, 640]} sizes={overlaySizes[overlay.size ?? 'small']} />}
                 <span aria-hidden="true" class="shot-zoom">↗</span>
@@ -246,7 +300,7 @@ const groups: { title: string; shots: Shot[] }[] = [
       <div class="viewer-toolbar">
         <h2 id="shot-title"></h2>
         <a class="viewer-original" target="_blank" rel="noopener" data-original={`${ui.original} ↗`} data-code={`${ui.code} ↗`}>{ui.original} ↗</a>
-        <a class="viewer-window" target="_blank" rel="noopener" data-render={`${ui.render} ↗`} data-app={`${ui.app} ↗`} hidden>{ui.app} ↗</a>
+        <a class="viewer-window" target="_blank" rel="noopener" hidden>{ui.app} ↗</a>
         <form method="dialog"><button type="submit" aria-label={ui.close} autofocus>×</button></form>
       </div>
       <div class="viewer-frame">
@@ -293,7 +347,7 @@ const groups: { title: string; shots: Shot[] }[] = [
       frame.classList.toggle('shot-composite-large', large);
       windowLink.hidden = overlayImage.hidden = !overlaySrc;
       original.textContent = (overlaySrc ? original.dataset.code : original.dataset.original) ?? '';
-      windowLink.textContent = (large ? windowLink.dataset.render : windowLink.dataset.app) ?? '';
+      windowLink.textContent = `${link.dataset.windowLabel} ↗`;
       if (overlaySrc) {
         overlayImage.alt = link.querySelector<HTMLImageElement>('.shot-overlay')?.alt ?? '';
         overlayImage.src = windowLink.href = overlaySrc;
@@ -335,6 +389,7 @@ const groups: { title: string; shots: Shot[] }[] = [
   :is(.shot-composite-medium, .shot-composite-large):not(.shot-composite-compact) { aspect-ratio: 10 / 8.2; }
   .shot-composite-medium .shot-overlay:not([hidden]) { bottom: 3%; width: 64%; }
   .shot-composite-large .shot-overlay:not([hidden]) { bottom: 3%; width: 87%; }
+  .shot-composite-large.shot-composite-compact .shot-overlay:not([hidden]) { width: 71%; }
   .shot-composite-aligned .shot-overlay:not([hidden]) { bottom: 14%; }
   .shot-link:hover { border-color: var(--accent); }
   .shot-zoom { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
